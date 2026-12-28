@@ -10,6 +10,9 @@
       var saved = localStorage.getItem("coremind-theme");
       var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.dataset.theme = theme;
+      var language = localStorage.getItem("coremind-language") || "en";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
@@ -25,14 +28,17 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link active" href="store.html" aria-current="page">Store</a>
-        <a class="nav-link" href="legal.html">Legal</a>
+        <a class="nav-link" href="index.html" data-i18n="navHome">Home</a>
+        <a class="nav-link active" href="store.html" aria-current="page" data-i18n="navStore">Store</a>
+        <a class="nav-link" href="legal.html" data-i18n="navLegal">Legal</a>
       </nav>
       <div class="header-actions">
         <button class="icon-button theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
           <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
           <svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="language-toggle" type="button" aria-label="Switch language" title="Switch language">
+          <span class="language-code">EN</span>
         </button>
       </div>
     </div>
@@ -43,30 +49,30 @@
       <div class="container">
         <div class="store-heading">
           <div>
-            <p class="eyebrow"><span></span><span>COREMIND MARKET</span></p>
-            <h1>Products for modern living.</h1>
+            <p class="eyebrow"><span></span><span data-i18n="marketLabel">COREMIND MARKET</span></p>
+            <h1 data-i18n="storeTitle">Products for modern living.</h1>
           </div>
-          <p>Thoughtfully selected essentials, from everyday technology to personal accessories.</p>
+          <p data-i18n="storeDescription">Thoughtfully selected essentials, from everyday technology to personal accessories.</p>
         </div>
 
         <div class="store-toolbar" aria-label="Store controls">
           <label class="search-control" for="store-search">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <span class="sr-only">Search products</span>
-            <input id="store-search" type="search" placeholder="Search products" autocomplete="off">
+            <span class="sr-only" data-i18n="searchLabel">Search products</span>
+            <input id="store-search" type="search" placeholder="Search products" autocomplete="off" data-i18n-placeholder="searchPlaceholder">
           </label>
           <label class="select-control" for="category-filter">
-            <span class="sr-only">Filter by category</span>
+            <span class="sr-only" data-i18n="categoryLabel">Filter by category</span>
             <select id="category-filter" disabled>
-              <option value="all">All Categories</option>
+              <option value="all" data-i18n="allCategories">All Categories</option>
             </select>
           </label>
           <label class="select-control" for="price-sort">
-            <span class="sr-only">Sort by price</span>
+            <span class="sr-only" data-i18n="sortLabel">Sort by price</span>
             <select id="price-sort">
-              <option value="default">Featured</option>
-              <option value="asc">Price: Low to High</option>
-              <option value="desc">Price: High to Low</option>
+              <option value="default" data-i18n="featured">Featured</option>
+              <option value="asc" data-i18n="priceAsc">Price: Low to High</option>
+              <option value="desc" data-i18n="priceDesc">Price: High to Low</option>
             </select>
           </label>
           <div class="view-toggle" aria-label="Choose product view">
@@ -80,7 +86,7 @@
         </div>
 
         <div class="store-status-row">
-          <p id="results-count" aria-live="polite">Loading products...</p>
+          <p id="results-count" aria-live="polite" data-i18n="loadingProducts">Loading products...</p>
         </div>
 
         <div id="store-products" class="store-products grid-view" aria-live="polite" aria-busy="true"></div>
@@ -107,8 +113,8 @@
     <div class="dialog-shell cart-shell">
       <div class="cart-dialog-header">
         <div>
-          <p class="section-kicker">Your selection</p>
-          <h2 id="cart-dialog-title">Shopping Cart</h2>
+          <p class="section-kicker" data-i18n="cartSelection">Your selection</p>
+          <h2 id="cart-dialog-title" data-i18n="cartTitle">Shopping Cart</h2>
         </div>
         <button class="dialog-close" type="button" data-dialog-close="cart-dialog" aria-label="Close cart">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -116,8 +122,8 @@
       </div>
       <div id="cart-items" class="cart-items"></div>
       <div class="cart-footer">
-        <div class="cart-total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></div>
-        <button class="button button-primary" type="button" data-dialog-close="cart-dialog">Continue Shopping</button>
+        <div class="cart-total"><span data-i18n="subtotal">Subtotal</span><strong id="cart-total">$0.00</strong></div>
+        <button class="button button-primary" type="button" data-dialog-close="cart-dialog" data-i18n="continueShopping">Continue Shopping</button>
       </div>
     </div>
   </dialog>
@@ -128,17 +134,17 @@
         <a class="brand" href="index.html" aria-label="CoreMind home">
           <img src="images/logo.png" alt="" width="40" height="40"><span>CoreMind</span>
         </a>
-        <p>Thoughtful design and modern engineering for ambitious digital products.</p>
+        <p data-i18n="footerDescription">Thoughtful design and modern engineering for ambitious digital products.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="index.html">Home</a>
-        <a href="store.html">Store</a>
-        <a href="legal.html#privacy">Privacy Policy</a>
-        <a href="legal.html#terms">Terms and Conditions</a>
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="store.html" data-i18n="navStore">Store</a>
+        <a href="legal.html#privacy" data-i18n="privacyPolicy">Privacy Policy</a>
+        <a href="legal.html#terms" data-i18n="terms">Terms and Conditions</a>
       </nav>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; <span id="current-year"></span> CoreMind. All rights reserved.</p>
+      <p>&copy; <span id="current-year"></span> CoreMind. <span data-i18n="rights">All rights reserved.</span></p>
     </div>
   </footer>
   <script src="js/store.js" defer></script>

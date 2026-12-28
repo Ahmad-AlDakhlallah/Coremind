@@ -4,6 +4,66 @@ const PAGE_SIZE = 8;
 const CART_KEY = "coremind-cart";
 const VIEW_KEY = "coremind-store-view";
 
+const storeTranslations = {
+  en: {
+    navHome: "Home", navStore: "Store", navLegal: "Legal",
+    marketLabel: "COREMIND MARKET",
+    storeTitle: "Products for modern living.",
+    storeDescription: "Thoughtfully selected essentials, from everyday technology to personal accessories.",
+    searchLabel: "Search products", searchPlaceholder: "Search products",
+    categoryLabel: "Filter by category", allCategories: "All Categories",
+    sortLabel: "Sort by price", featured: "Featured", priceAsc: "Price: Low to High", priceDesc: "Price: High to Low",
+    loadingProducts: "Loading products...", loadingCategories: "Loading categories...",
+    couldNotLoad: "Could not load products", tryAgain: "Try again",
+    connectionError: "Please check your connection and try again.",
+    noProducts: "No products found", noProductsDescription: "Try a different search or clear the active filters.",
+    clearFilters: "Clear filters", showing: "Showing", of: "of", products: "products",
+    previous: "Previous", next: "Next",
+    viewDetails: "View details", addToCart: "Add to Cart", added: "Added",
+    cartSelection: "Your selection", cartTitle: "Shopping Cart", subtotal: "Subtotal",
+    continueShopping: "Continue Shopping", cartEmpty: "Your cart is empty",
+    cartEmptyDescription: "Add a product to get started.", remove: "Remove", each: "each",
+    decreaseQuantity: "Decrease quantity", increaseQuantity: "Increase quantity",
+    gridView: "Grid view", listView: "List view", openCart: "Open cart",
+    closeCart: "Close cart", closeDetails: "Close product details",
+    footerDescription: "Thoughtful design and modern engineering for ambitious digital products.",
+    privacyPolicy: "Privacy Policy", terms: "Terms and Conditions", rights: "All rights reserved."
+  },
+  ar: {
+    navHome: "الرئيسية", navStore: "المتجر", navLegal: "القانونية",
+    marketLabel: "سوق كور مايند",
+    storeTitle: "منتجات للحياة العصرية.",
+    storeDescription: "اختيارات مدروسة ومستلزمات عملية، من التكنولوجيا اليومية إلى الإكسسوارات الشخصية.",
+    searchLabel: "البحث عن المنتجات", searchPlaceholder: "ابحث عن المنتجات",
+    categoryLabel: "تصفية حسب الفئة", allCategories: "كل الفئات",
+    sortLabel: "ترتيب حسب السعر", featured: "مختارة", priceAsc: "السعر: من الأقل إلى الأعلى", priceDesc: "السعر: من الأعلى إلى الأقل",
+    loadingProducts: "جارٍ تحميل المنتجات...", loadingCategories: "جارٍ تحميل الفئات...",
+    couldNotLoad: "تعذر تحميل المنتجات", tryAgain: "حاول مرة أخرى",
+    connectionError: "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+    noProducts: "لم يتم العثور على منتجات", noProductsDescription: "جرّب بحثًا مختلفًا أو امسح عوامل التصفية النشطة.",
+    clearFilters: "مسح عوامل التصفية", showing: "عرض", of: "من", products: "منتجات",
+    previous: "السابق", next: "التالي",
+    viewDetails: "عرض التفاصيل", addToCart: "أضف إلى السلة", added: "تمت الإضافة",
+    cartSelection: "اختيارك", cartTitle: "سلة التسوق", subtotal: "الإجمالي الفرعي",
+    continueShopping: "متابعة التسوق", cartEmpty: "سلتك فارغة",
+    cartEmptyDescription: "أضف منتجًا للبدء.", remove: "إزالة", each: "للوحدة",
+    decreaseQuantity: "تقليل الكمية", increaseQuantity: "زيادة الكمية",
+    gridView: "عرض شبكي", listView: "عرض قائمة", openCart: "فتح السلة",
+    closeCart: "إغلاق السلة", closeDetails: "إغلاق تفاصيل المنتج",
+    footerDescription: "تصميم مدروس وهندسة حديثة للمنتجات الرقمية الطموحة.",
+    privacyPolicy: "سياسة الخصوصية", terms: "الشروط والأحكام", rights: "جميع الحقوق محفوظة."
+  }
+};
+
+const categoryTranslations = {
+  ar: {
+    "electronics": "الإلكترونيات",
+    "jewelery": "المجوهرات",
+    "men's clothing": "ملابس رجالية",
+    "women's clothing": "ملابس نسائية"
+  }
+};
+
 const productsContainer = document.getElementById("store-products");
 const categorySelect = document.getElementById("category-filter");
 const sortSelect = document.getElementById("price-sort");
@@ -35,7 +95,50 @@ function createElement(tag, className, text) {
 }
 
 function formatPrice(price) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
+  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-SA" : "en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(price);
+}
+
+let currentLanguage = localStorage.getItem("coremind-language") === "ar" ? "ar" : "en";
+
+function translateCategory(category) {
+  return currentLanguage === "ar" ? (categoryTranslations.ar[category] || category) : category;
+}
+
+function applyStoreLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  localStorage.setItem("coremind-language", language);
+  const text = storeTranslations[language];
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    if (text[element.dataset.i18n]) element.textContent = text[element.dataset.i18n];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = text[element.dataset.i18nPlaceholder];
+  });
+  document.querySelectorAll(".language-code").forEach((element) => {
+    element.textContent = language === "ar" ? "AR" : "EN";
+  });
+  document.querySelectorAll(".language-toggle").forEach((button) => {
+    button.setAttribute("aria-label", language === "ar" ? "Switch to English" : "Switch to Arabic");
+  });
+  document.querySelectorAll(".language-toggle").forEach((button) => {
+    button.setAttribute("title", language === "ar" ? "التبديل إلى الإنجليزية" : "Switch to Arabic");
+  });
+  document.getElementById("cart-floating-button").setAttribute("aria-label", text.openCart);
+  gridViewButton.setAttribute("aria-label", text.gridView);
+  listViewButton.setAttribute("aria-label", text.listView);
+  document.querySelector("[data-dialog-close=\"cart-dialog\"]")?.setAttribute("aria-label", text.closeCart);
+  document.querySelector("[data-dialog-close=\"product-dialog\"]")?.setAttribute("aria-label", text.closeDetails);
+  document.title = language === "ar" ? "المتجر - كور مايند" : "Store - CoreMind";
+
+  if (categories.length) populateCategories();
+  renderStore();
+  updateCartUI();
 }
 
 function loadCart() {
@@ -77,6 +180,12 @@ document.querySelectorAll(".theme-toggle").forEach((button) => {
 
 document.querySelectorAll(".theme-toggle").forEach((button) => {
   button.setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+});
+
+document.querySelectorAll(".language-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    applyStoreLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+  });
 });
 
 const menuButton = document.querySelector(".menu-toggle");
@@ -137,13 +246,13 @@ document.getElementById("current-year").textContent = new Date().getFullYear();
 function renderCategorySkeleton() {
   categorySelect.disabled = true;
   categorySelect.replaceChildren();
-  categorySelect.append(createElement("option", "", "Loading categories..."));
+  categorySelect.append(createElement("option", "", storeTranslations[currentLanguage].loadingCategories));
 }
 
 function renderProductSkeletons() {
   productsContainer.replaceChildren();
   productsContainer.setAttribute("aria-busy", "true");
-  resultsCount.textContent = "Loading products...";
+  resultsCount.textContent = storeTranslations[currentLanguage].loadingProducts;
   pagination.replaceChildren();
   for (let index = 0; index < 8; index += 1) {
     const card = createElement("article", "skeleton-card");
@@ -183,14 +292,18 @@ async function loadStoreData() {
 }
 
 function populateCategories() {
+  const selectedCategory = categorySelect.value || "all";
   categorySelect.replaceChildren();
-  categorySelect.append(createElement("option", "", "All Categories"));
+  categorySelect.append(createElement("option", "", storeTranslations[currentLanguage].allCategories));
   categorySelect.options[0].value = "all";
   categories.forEach((category) => {
-    const option = createElement("option", "", category);
+    const option = createElement("option", "", translateCategory(category));
     option.value = category;
     categorySelect.append(option);
   });
+  if ([...categorySelect.options].some((option) => option.value === selectedCategory)) {
+    categorySelect.value = selectedCategory;
+  }
   categorySelect.disabled = false;
 }
 
@@ -200,14 +313,14 @@ function renderApiError() {
   resultsCount.textContent = "";
   pagination.replaceChildren();
   categorySelect.replaceChildren();
-  categorySelect.append(createElement("option", "", "All Categories"));
+  categorySelect.append(createElement("option", "", storeTranslations[currentLanguage].allCategories));
   categorySelect.options[0].value = "all";
   categorySelect.disabled = false;
 
   const state = createElement("div", "store-state");
-  state.append(createElement("h2", "", "Could not load products"));
-  state.append(createElement("p", "", "Please check your connection and try again."));
-  const retry = createElement("button", "button button-primary", "Try again");
+  state.append(createElement("h2", "", storeTranslations[currentLanguage].couldNotLoad));
+  state.append(createElement("p", "", storeTranslations[currentLanguage].connectionError));
+  const retry = createElement("button", "button button-primary", storeTranslations[currentLanguage].tryAgain);
   retry.type = "button";
   retry.addEventListener("click", loadStoreData);
   state.append(retry);
@@ -252,17 +365,18 @@ function renderStore() {
   productsContainer.replaceChildren();
 
   if (processed.length === 0) {
-    resultsCount.textContent = "0 products";
+    resultsCount.textContent = `0 ${storeTranslations[currentLanguage].products}`;
     const state = createElement("div", "store-state");
-    state.append(createElement("h2", "", "No products found"));
-    state.append(createElement("p", "", "Try a different search or clear the active filters."));
-    const clear = createElement("button", "button button-secondary", "Clear filters");
+    state.append(createElement("h2", "", storeTranslations[currentLanguage].noProducts));
+    state.append(createElement("p", "", storeTranslations[currentLanguage].noProductsDescription));
+    const clear = createElement("button", "button button-secondary", storeTranslations[currentLanguage].clearFilters);
     clear.type = "button";
     clear.addEventListener("click", clearFilters);
     state.append(clear);
     productsContainer.append(state);
   } else {
-    resultsCount.textContent = `Showing ${startIndex + 1}-${endIndex} of ${processed.length} products`;
+    const text = storeTranslations[currentLanguage];
+    resultsCount.textContent = `${text.showing} ${startIndex + 1}-${endIndex} ${text.of} ${processed.length} ${text.products}`;
     paginated.forEach((product) => productsContainer.append(createProductCard(product)));
   }
 
@@ -282,7 +396,7 @@ function createProductCard(product) {
   imageWrap.append(image);
 
   const body = createElement("div", "product-card-body");
-  body.append(createElement("p", "product-category", product.category));
+  body.append(createElement("p", "product-category", translateCategory(product.category)));
   body.append(createElement("h2", "", product.title));
 
   const footer = createElement("div", "product-card-footer");
@@ -291,13 +405,13 @@ function createProductCard(product) {
 
   const detailsButton = createElement("button", "product-action", "");
   detailsButton.type = "button";
-  detailsButton.setAttribute("aria-label", `View details for ${product.title}`);
+  detailsButton.setAttribute("aria-label", `${storeTranslations[currentLanguage].viewDetails}: ${product.title}`);
   detailsButton.append(createIcon("details"));
   detailsButton.addEventListener("click", () => openProductDetails(product, detailsButton));
 
   const cartButton = createElement("button", "product-action primary", "");
   cartButton.type = "button";
-  cartButton.setAttribute("aria-label", `Add ${product.title} to cart`);
+  cartButton.setAttribute("aria-label", `${storeTranslations[currentLanguage].addToCart}: ${product.title}`);
   cartButton.append(createIcon("cart"));
   cartButton.addEventListener("click", () => addToCart(product, cartButton));
 
@@ -337,7 +451,7 @@ function renderPagination(totalPages, resultCount) {
   pagination.replaceChildren();
   if (resultCount === 0) return;
 
-  const previous = createElement("button", "page-button", "Previous");
+  const previous = createElement("button", "page-button", storeTranslations[currentLanguage].previous);
   previous.type = "button";
   previous.disabled = currentPage === 1;
   previous.addEventListener("click", () => {
@@ -365,7 +479,7 @@ function renderPagination(totalPages, resultCount) {
     pagination.append(pageButton);
   }
 
-  const next = createElement("button", "page-button", "Next");
+  const next = createElement("button", "page-button", storeTranslations[currentLanguage].next);
   next.type = "button";
   next.disabled = currentPage === totalPages;
   next.addEventListener("click", () => {
@@ -434,13 +548,13 @@ function openProductDetails(product, opener) {
   imageWrap.append(image);
 
   const copy = createElement("div", "product-detail-copy");
-  copy.append(createElement("p", "product-category", product.category));
+  copy.append(createElement("p", "product-category", translateCategory(product.category)));
   const dialogTitle = createElement("h2", "product-dialog-title", product.title);
   dialogTitle.id = "product-dialog-title";
   copy.append(dialogTitle);
   copy.append(createElement("strong", "product-detail-price", formatPrice(product.price)));
   copy.append(createElement("p", "product-detail-description", product.description));
-  const addButton = createElement("button", "button button-primary", "Add to Cart");
+  const addButton = createElement("button", "button button-primary", storeTranslations[currentLanguage].addToCart);
   addButton.type = "button";
   addButton.addEventListener("click", () => addToCart(product, addButton));
   copy.append(addButton);
@@ -464,10 +578,10 @@ function addToCart(product, button) {
 
   if (button && !button.classList.contains("product-action")) {
     button.classList.add("added");
-    button.textContent = "Added";
+    button.textContent = storeTranslations[currentLanguage].added;
     window.setTimeout(() => {
       button.classList.remove("added");
-      button.textContent = "Add to Cart";
+      button.textContent = storeTranslations[currentLanguage].addToCart;
     }, 900);
   }
 
@@ -542,8 +656,8 @@ function renderCart() {
   cartItemsContainer.replaceChildren();
   if (cart.length === 0) {
     const empty = createElement("div", "cart-empty");
-    empty.append(createElement("h3", "", "Your cart is empty"));
-    empty.append(createElement("p", "", "Add a product to get started."));
+    empty.append(createElement("h3", "", storeTranslations[currentLanguage].cartEmpty));
+    empty.append(createElement("p", "", storeTranslations[currentLanguage].cartEmptyDescription));
     cartItemsContainer.append(empty);
     cartTotal.textContent = "$0.00";
     return;
@@ -566,24 +680,24 @@ function renderCart() {
 
     const info = createElement("div", "cart-item-info");
     info.append(createElement("h3", "cart-item-title", product.title));
-    info.append(createElement("span", "cart-unit-price", `${formatPrice(product.price)} each`));
+    info.append(createElement("span", "cart-unit-price", `${formatPrice(product.price)} ${storeTranslations[currentLanguage].each}`));
 
     const actions = createElement("div", "cart-item-actions");
     const quantity = createElement("div", "quantity-control");
     const decrease = createElement("button", "", "−");
     decrease.type = "button";
-    decrease.setAttribute("aria-label", `Decrease quantity of ${product.title}`);
+    decrease.setAttribute("aria-label", `${storeTranslations[currentLanguage].decreaseQuantity}: ${product.title}`);
     decrease.addEventListener("click", () => changeQuantity(product.id, -1));
     const quantityText = createElement("span", "", String(cartItem.quantity));
     const increase = createElement("button", "", "+");
     increase.type = "button";
-    increase.setAttribute("aria-label", `Increase quantity of ${product.title}`);
+    increase.setAttribute("aria-label", `${storeTranslations[currentLanguage].increaseQuantity}: ${product.title}`);
     increase.addEventListener("click", () => changeQuantity(product.id, 1));
     quantity.append(decrease, quantityText, increase);
 
     actions.append(quantity);
     actions.append(createElement("strong", "cart-item-subtotal", formatPrice(itemSubtotal)));
-    const remove = createElement("button", "remove-cart-item", "Remove");
+    const remove = createElement("button", "remove-cart-item", storeTranslations[currentLanguage].remove);
     remove.type = "button";
     remove.addEventListener("click", () => removeFromCart(product.id));
     actions.append(remove);
@@ -632,5 +746,6 @@ document.querySelectorAll("[data-dialog-close]").forEach((button) => {
 
 renderCategorySkeleton();
 updateCartUI();
+applyStoreLanguage(currentLanguage);
 loadStoreData();
 updateFloatingCartPosition();
