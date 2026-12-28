@@ -128,6 +128,23 @@
     </div>
   </dialog>
 
+  <dialog class="store-dialog confirm-dialog" id="remove-confirm-dialog" aria-labelledby="remove-confirm-title" aria-describedby="remove-confirm-description">
+    <div class="confirm-dialog-shell">
+      <button class="dialog-close" type="button" data-dialog-close="remove-confirm-dialog" aria-label="Close confirmation">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="confirm-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7"/></svg>
+      </div>
+      <h2 id="remove-confirm-title" data-i18n="removeConfirmTitle">Remove this product?</h2>
+      <p id="remove-confirm-description" data-i18n="removeConfirmDescription">This item will be removed from your cart.</p>
+      <div class="confirm-actions">
+        <button class="button button-secondary" id="cancel-remove-button" type="button" data-i18n="cancel">Cancel</button>
+        <button class="button button-danger" id="confirm-remove-button" type="button" data-i18n="confirmRemove">Remove</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">

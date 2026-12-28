@@ -27,6 +27,9 @@ const storeTranslations = {
     gridView: "Grid view", listView: "List view", openCart: "Open cart",
     closeCart: "Close cart", closeDetails: "Close product details",
     footerDescription: "Thoughtful design and modern engineering for ambitious digital products.",
+    removeConfirmTitle: "Remove this product?",
+    removeConfirmDescription: "This item will be removed from your cart.",
+    cancel: "Cancel", confirmRemove: "Remove",
     privacyPolicy: "Privacy Policy", terms: "Terms and Conditions", rights: "All rights reserved."
   },
   ar: {
@@ -51,6 +54,9 @@ const storeTranslations = {
     gridView: "عرض شبكي", listView: "عرض قائمة", openCart: "فتح السلة",
     closeCart: "إغلاق السلة", closeDetails: "إغلاق تفاصيل المنتج",
     footerDescription: "تصميم مدروس وهندسة حديثة للمنتجات الرقمية الطموحة.",
+    removeConfirmTitle: "هل تريد إزالة هذا المنتج؟",
+    removeConfirmDescription: "سيتم إزالة هذا المنتج من سلتك.",
+    cancel: "إلغاء", confirmRemove: "إزالة",
     privacyPolicy: "سياسة الخصوصية", terms: "الشروط والأحكام", rights: "جميع الحقوق محفوظة."
   }
 };
@@ -78,6 +84,9 @@ const cartDialog = document.getElementById("cart-dialog");
 const cartItemsContainer = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
+const removeConfirmDialog = document.getElementById("remove-confirm-dialog");
+const confirmRemoveButton = document.getElementById("confirm-remove-button");
+const cancelRemoveButton = document.getElementById("cancel-remove-button");
 
 let products = [];
 let categories = [];
@@ -86,6 +95,8 @@ let searchQuery = "";
 let searchTimer = null;
 let cart = loadCart();
 let dialogOpener = null;
+let pendingRemoveProductId = null;
+let removeConfirmOpener = null;
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -134,6 +145,7 @@ function applyStoreLanguage(language) {
   listViewButton.setAttribute("aria-label", text.listView);
   document.querySelector("[data-dialog-close=\"cart-dialog\"]")?.setAttribute("aria-label", text.closeCart);
   document.querySelector("[data-dialog-close=\"product-dialog\"]")?.setAttribute("aria-label", text.closeDetails);
+  document.querySelector("[data-dialog-close=\"remove-confirm-dialog\"]")?.setAttribute("aria-label", text.cancel);
   document.title = language === "ar" ? "المتجر - كور مايند" : "Store - CoreMind";
 
   if (categories.length) populateCategories();
@@ -687,7 +699,7 @@ function renderCart() {
     const decrease = createElement("button", "", "−");
     decrease.type = "button";
     decrease.setAttribute("aria-label", `${storeTranslations[currentLanguage].decreaseQuantity}: ${product.title}`);
-    decrease.addEventListener("click", () => changeQuantity(product.id, -1));
+    decrease.addEventListener("click", () => changeQuantity(product.id, -1, decrease));
     const quantityText = createElement("span", "", String(cartItem.quantity));
     const increase = createElement("button", "", "+");
     increase.type = "button";
@@ -699,7 +711,7 @@ function renderCart() {
     actions.append(createElement("strong", "cart-item-subtotal", formatPrice(itemSubtotal)));
     const remove = createElement("button", "remove-cart-item", storeTranslations[currentLanguage].remove);
     remove.type = "button";
-    remove.addEventListener("click", () => removeFromCart(product.id));
+    remove.addEventListener("click", () => openRemoveConfirmation(product.id, remove));
     actions.append(remove);
 
     item.append(imageWrap, info, actions);
@@ -708,9 +720,13 @@ function renderCart() {
   cartTotal.textContent = formatPrice(subtotal);
 }
 
-function changeQuantity(productId, change) {
+function changeQuantity(productId, change, opener) {
   const item = cart.find((cartItem) => cartItem.id === productId);
   if (!item) return;
+  if (change < 0 && item.quantity === 1) {
+    openRemoveConfirmation(productId, opener);
+    return;
+  }
   item.quantity += change;
   if (item.quantity <= 0) {
     cart = cart.filter((cartItem) => cartItem.id !== productId);
@@ -725,6 +741,22 @@ function removeFromCart(productId) {
   updateCartUI();
 }
 
+function openRemoveConfirmation(productId, opener) {
+  pendingRemoveProductId = productId;
+  removeConfirmOpener = opener || document.activeElement;
+  removeConfirmDialog.showModal();
+  document.body.classList.add("dialog-open");
+  cancelRemoveButton.focus();
+}
+
+confirmRemoveButton.addEventListener("click", () => {
+  if (pendingRemoveProductId !== null) removeFromCart(pendingRemoveProductId);
+  pendingRemoveProductId = null;
+  closeDialog(removeConfirmDialog);
+});
+
+cancelRemoveButton.addEventListener("click", () => closeDialog(removeConfirmDialog));
+
 document.getElementById("cart-floating-button").addEventListener("click", (event) => {
   renderCart();
   openDialog(cartDialog, event.currentTarget);
@@ -734,13 +766,21 @@ document.querySelectorAll("[data-dialog-close]").forEach((button) => {
   button.addEventListener("click", () => closeDialog(document.getElementById(button.dataset.dialogClose)));
 });
 
-[productDialog, cartDialog].forEach((dialog) => {
+[productDialog, cartDialog, removeConfirmDialog].forEach((dialog) => {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog(dialog);
   });
   dialog.addEventListener("close", () => {
-    document.body.classList.remove("dialog-open");
-    if (dialogOpener && typeof dialogOpener.focus === "function") dialogOpener.focus();
+    if (!productDialog.open && !cartDialog.open && !removeConfirmDialog.open) {
+      document.body.classList.remove("dialog-open");
+    }
+    if (dialog === removeConfirmDialog) {
+      if (removeConfirmOpener && typeof removeConfirmOpener.focus === "function") {
+        removeConfirmOpener.focus();
+      }
+    } else if (dialogOpener && typeof dialogOpener.focus === "function") {
+      dialogOpener.focus();
+    }
   });
 });
 
