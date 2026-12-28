@@ -140,10 +140,10 @@
                     <h2 id="projects-title" data-i18n="projectsTitle">Our Projects</h2>
                 </div>
                 <div class="projects-grid">
-                    <a class="card project-card available reveal" href="store.html">
+                    <article class="card project-card available reveal">
                         <div class="project-preview">
                             <iframe class="project-store-frame" src="store.html" title="Live preview of the CoreMind E-Store"
-                                loading="lazy" tabindex="-1"></iframe>
+                                loading="lazy" tabindex="-1" aria-hidden="true" inert></iframe>
                             <span class="status-badge"><span class="status-dot"></span><span
                                     data-i18n="available">Available</span></span>
                         </div>
@@ -157,7 +157,8 @@
                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                 </svg></span>
                         </div>
-                    </a>
+                        <a class="project-card-overlay" href="store.html" aria-label="Open the CoreMind E-Store"></a>
+                    </article>
                     <article class="card project-card unavailable reveal" tabindex="0" aria-disabled="true"
                         data-tooltip="Unavailable" role="button">
                         <div class="project-preview project-placeholder">

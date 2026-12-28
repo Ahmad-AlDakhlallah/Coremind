@@ -155,9 +155,11 @@ function applyStoreLanguage(language) {
   document.querySelector("[data-dialog-close=\"remove-confirm-dialog\"]")?.setAttribute("aria-label", text.cancel);
   document.title = language === "ar" ? "المتجر - كور مايند" : "Store - CoreMind";
 
-  if (categories.length) populateCategories();
-  renderStore();
-  updateCartUI();
+  if (categories.length) {
+    populateCategories();
+    renderStore();
+    updateCartUI();
+  }
 }
 
 function loadCart() {

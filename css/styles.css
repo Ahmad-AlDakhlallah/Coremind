@@ -394,6 +394,12 @@ button { font: inherit; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .project-card { position: relative; display: block; min-width: 0; overflow: visible; }
+.project-card-overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: var(--radius);
+}
 .project-card:hover, .project-card:focus-visible { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); outline: none; }
 .project-preview { position: relative; height: 230px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-secondary); }
 .project-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
@@ -441,8 +447,6 @@ button { font: inherit; }
 .footer-nav a:hover { color: var(--accent); }
 .footer-bottom { padding-block: 18px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.82rem; }
 .footer-bottom p { margin: 0; }
-.placeholder-page { min-height: 480px; padding-block-start: 180px; }
-.placeholder-page h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
 
 .reveal { opacity: 1; transform: none; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.75,.25,1); }
@@ -828,7 +832,7 @@ button { font: inherit; }
 .skeleton-image { height: 220px; background: var(--bg-secondary); }
 .skeleton-line { height: 12px; margin: 20px 18px 0; border-radius: 999px; background: var(--bg-secondary); }
 .skeleton-line.short { width: 42%; }
-.skeleton-card::after, .category-skeleton::after {
+.skeleton-card::after {
   content: "";
   display: block;
   width: 30%;
@@ -996,9 +1000,14 @@ body.dialog-open { overflow: hidden; }
   .store-section { padding-block: calc(var(--header-height) + 44px) 72px; }
   .store-heading { grid-template-columns: 1fr; gap: 14px; }
   .store-heading > p { max-width: 560px; }
-  .store-toolbar { grid-template-columns: 1fr 1fr; }
-  .search-control { grid-column: 1 / -1; }
-  .view-toggle { justify-self: end; }
+  .store-toolbar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .search-control { grid-column: 1 / -1; order: 1; }
+  .select-control[for="category-filter"] { grid-column: 1; order: 2; }
+  .select-control[for="price-sort"] { grid-column: 2; order: 3; }
+  .view-toggle { grid-column: 1 / -1; justify-self: end; order: 4; }
   .store-products.grid-view { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-image-wrap { height: 190px; min-height: 190px; padding: 20px; }
   .product-image-wrap img { max-height: 150px; }
@@ -1016,9 +1025,12 @@ body.dialog-open { overflow: hidden; }
 
 @media (max-width: 375px) {
   .store-heading h1 { font-size: 2.35rem; }
-  .store-toolbar { grid-template-columns: 1fr; }
-  .search-control { grid-column: auto; }
-  .view-toggle { justify-self: start; }
+  .store-toolbar { grid-template-columns: 1fr; gap: 8px; }
+  .search-control { grid-column: 1; order: 1; }
+  .select-control[for="category-filter"] { grid-column: 1; order: 2; }
+  .select-control[for="price-sort"] { grid-column: 1; order: 3; }
+  .view-toggle { grid-column: 1; justify-self: stretch; order: 4; grid-template-columns: repeat(2, 1fr); }
+  .view-toggle button { width: 100%; }
   .store-products.grid-view { grid-template-columns: 1fr; }
   .grid-view .product-image-wrap { height: 190px; min-height: 190px; padding: 18px; }
   .grid-view .product-image-wrap img { max-height: 154px; }
@@ -1106,15 +1118,6 @@ body.dialog-open { overflow: hidden; }
     inset 0 -3px 0 var(--accent),
     0 8px 22px color-mix(in srgb, var(--accent) 12%, transparent);
 }
-.legal-notice {
-  margin: 28px 32px 0;
-  padding: 16px 18px;
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
-  border-radius: 14px;
-  background: var(--gradient);
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-}
 .legal-content {
   padding: 24px 32px 38px;
 }
@@ -1159,9 +1162,6 @@ body.dialog-open { overflow: hidden; }
   .legal-tab {
     flex: 1;
   }
-  .legal-notice {
-    margin-inline: 20px;
-  }
   .legal-content {
     padding-inline: 20px;
   }
@@ -1173,9 +1173,6 @@ body.dialog-open { overflow: hidden; }
   }
   .legal-tab {
     width: 100%;
-  }
-  .legal-notice {
-    margin: 18px 14px 0;
   }
   .legal-content {
     padding: 18px 14px 28px;

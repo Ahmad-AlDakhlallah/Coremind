@@ -181,23 +181,40 @@ if (cursorEffect && !reducedMotion && window.matchMedia("(pointer: fine)").match
     currentY += (targetY - currentY) * 0.12;
     cursorEffect.style.left = `${currentX}px`;
     cursorEffect.style.top = `${currentY}px`;
-    cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+    const distance = Math.abs(targetX - currentX) + Math.abs(targetY - currentY);
+    if (distance > 0.25) {
+      cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+    } else {
+      cursorFrame = null;
+    }
+  }
+
+  function startCursorEffect() {
+    if (cursorFrame === null) {
+      cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+    }
   }
 
   window.addEventListener("pointermove", (event) => {
     targetX = event.clientX;
     targetY = event.clientY;
     cursorEffect.classList.add("is-visible");
+    startCursorEffect();
   }, { passive: true });
 
   document.documentElement.addEventListener("pointerleave", () => {
     cursorEffect.classList.remove("is-visible");
+    if (cursorFrame !== null) {
+      window.cancelAnimationFrame(cursorFrame);
+      cursorFrame = null;
+    }
   });
   document.documentElement.addEventListener("pointerenter", () => {
     cursorEffect.classList.add("is-visible");
+    startCursorEffect();
   });
 
-  cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+  window.requestAnimationFrame(animateCursorEffect);
 }
 const revealElements = document.querySelectorAll(".reveal");
 if (!reducedMotion && "IntersectionObserver" in window) {
