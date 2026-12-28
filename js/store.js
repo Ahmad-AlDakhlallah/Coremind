@@ -295,6 +295,10 @@ async function loadStoreData() {
 
     products = loadedProducts;
     categories = loadedCategories;
+    cart = cart.filter((cartItem) =>
+      loadedProducts.some((product) => product.id === cartItem.id)
+    );
+    saveCart();
     populateCategories();
     updateCartUI();
     renderStore();
