@@ -2,7 +2,7 @@
 
 **CoreMind** is a modern, responsive software studio website featuring a company landing page, a functional e-commerce store, and a legal information page.
 
-🔗 **Live Demo:** [View Live Website](YOUR_LIVE_DEMO_URL)
+🔗 **Live Demo:** [View Live Website](https://ahmad-aldakhlallah.github.io/Coremind/)
 
 ---
 
@@ -169,7 +169,8 @@ Here are some previews of the CoreMind website.
 
 ### 1. Landing Page
 
-![CoreMind Landing Page](./images/screenshots/landing-page.png)
+![CoreMind Landing Page](./images/screenshots/landingAr.png)
+![CoreMind Landing Page](./images/screenshots/landingEn.png)
 
 ### 2. E-Store
 
