@@ -57,7 +57,7 @@ const translations = {
     project2Title: "المشروع 2",
     project3Title: "المشروع 3",
     contactKicker: "ابدأ محادثة",
-    contactTitle: "لننبن شيئًا رائعًا معًا.",
+    contactTitle: "لنبن شيئًا رائعًا معًا.",
     contactDescription: "هل لديك فكرة أو تحدٍ ترغب في حلّه؟ أخبرنا بما تعمل عليه ولنبن الخطوة التالية.",
     contactButton: "ابدأ مشروعًا",
     footerDescription: "تصميم مدروس وهندسة حديثة للمنتجات الرقمية الطموحة.",
