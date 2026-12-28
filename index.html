@@ -20,7 +20,14 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body class="landing-page">
+    <div class="ambient-background" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-gold"></span>
+        <span class="ambient-orb ambient-orb-amber"></span>
+        <span class="ambient-orb ambient-orb-indigo"></span>
+        <span class="ambient-orb ambient-orb-purple"></span>
+        <span class="ambient-orb ambient-orb-beige"></span>
+    </div>
     <header class="site-header" id="site-header">
         <div class="container header-inner">
             <a class="brand" href="index.html" aria-label="CoreMind home">
@@ -127,13 +134,16 @@
                 <div class="projects-grid">
                     <a class="card project-card available reveal" href="store.html">
                         <div class="project-preview">
-                            <img src="images/store-preview.png" alt="CoreMind digital store preview" width="1344"
-                                height="756">
+                            <iframe class="project-store-frame" src="store.html" title="Live preview of the CoreMind E-Store"
+                                loading="lazy" tabindex="-1"></iframe>
                             <span class="status-badge"><span class="status-dot"></span><span
                                     data-i18n="available">Available</span></span>
                         </div>
                         <div class="project-meta">
-                            <h3 data-i18n="project1Title">E-Store</h3>
+                            <div class="project-info">
+                                <h3 data-i18n="project1Title">E-Store</h3>
+                                <p data-i18n="project1Description">A modern shopping experience for curated digital and lifestyle products.</p>
+                            </div>
                             <span class="project-arrow" aria-hidden="true"><svg class="icon arrow-icon"
                                     viewBox="0 0 24 24">
                                     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -143,21 +153,27 @@
                     <article class="card project-card unavailable reveal" tabindex="0" aria-disabled="true"
                         data-tooltip="Unavailable" role="button">
                         <div class="project-preview project-placeholder">
-                            <span class="placeholder-grid"></span>
+                            <img src="images/store-preview.png" alt="CoreMind store project preview" width="1344" height="756">
                             <span class="status-badge coming-soon" data-i18n="comingSoon">Coming soon</span>
                         </div>
                         <div class="project-meta">
-                            <h3 data-i18n="project2Title">Project 2</h3>
+                            <div class="project-info">
+                                <h3 data-i18n="project2Title">Project 2</h3>
+                                <p data-i18n="project2Description">A new CoreMind experience is currently in development.</p>
+                            </div>
                         </div>
                     </article>
                     <article class="card project-card unavailable reveal" tabindex="0" aria-disabled="true"
                         data-tooltip="Unavailable" role="button">
                         <div class="project-preview project-placeholder">
-                            <span class="placeholder-grid"></span>
+                            <img src="images/store-preview.png" alt="CoreMind store project preview" width="1344" height="756">
                             <span class="status-badge coming-soon" data-i18n="comingSoon">Coming soon</span>
                         </div>
                         <div class="project-meta">
-                            <h3 data-i18n="project3Title">Project 3</h3>
+                            <div class="project-info">
+                                <h3 data-i18n="project3Title">Project 3</h3>
+                                <p data-i18n="project3Description">An upcoming digital solution is being carefully crafted.</p>
+                            </div>
                         </div>
                     </article>
                 </div>

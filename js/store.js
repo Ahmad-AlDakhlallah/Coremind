@@ -1,5 +1,12 @@
 const API_PRODUCTS = "https://fakestoreapi.com/products";
 const API_CATEGORIES = "https://fakestoreapi.com/products/categories";
+
+if (window.self !== window.top) {
+  document.documentElement.classList.add("store-preview-mode");
+  document.body.classList.add("store-preview-mode");
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+}
 const PAGE_SIZE = 8;
 const CART_KEY = "coremind-cart";
 const VIEW_KEY = "coremind-store-view";
@@ -39,7 +46,7 @@ const storeTranslations = {
     storeDescription: "اختيارات مدروسة ومستلزمات عملية، من التكنولوجيا اليومية إلى الإكسسوارات الشخصية.",
     searchLabel: "البحث عن المنتجات", searchPlaceholder: "ابحث عن المنتجات",
     categoryLabel: "تصفية حسب الفئة", allCategories: "كل الفئات",
-    sortLabel: "ترتيب حسب السعر", featured: "مختارة", priceAsc: "السعر: من الأقل إلى الأعلى", priceDesc: "السعر: من الأعلى إلى الأقل",
+    sortLabel: "ترتيب حسب السعر", featured: "حسب السعر", priceAsc: "السعر: من الأقل إلى الأعلى", priceDesc: "السعر: من الأعلى إلى الأقل",
     loadingProducts: "جارٍ تحميل المنتجات...", loadingCategories: "جارٍ تحميل الفئات...",
     couldNotLoad: "تعذر تحميل المنتجات", tryAgain: "حاول مرة أخرى",
     connectionError: "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
@@ -106,7 +113,7 @@ function createElement(tag, className, text) {
 }
 
 function formatPrice(price) {
-  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-SA" : "en-US", {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD"
   }).format(price);
@@ -446,7 +453,9 @@ function createIcon(type) {
 
   const elements = type === "cart"
     ? ["circle:9:20:1", "circle:18:20:1", "path:M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"]
-    : ["path:M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "circle:12:12:3"];
+    : type === "check"
+      ? ["path:M5 12l4 4L19 7"]
+      : ["path:M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "circle:12:12:3"];
 
   elements.forEach((definition) => {
     const [name, ...values] = definition.split(":");
@@ -592,13 +601,26 @@ function addToCart(product, button) {
   console.log(`[cart] added product ${product.id}`);
   animateProductToCart(product, button);
 
-  if (button && !button.classList.contains("product-action")) {
+  if (button) {
     button.classList.add("added");
-    button.textContent = storeTranslations[currentLanguage].added;
+    if (button.classList.contains("product-action")) {
+      button.setAttribute("aria-label", storeTranslations[currentLanguage].added);
+      button.replaceChildren(createIcon("check"));
+    } else {
+      button.textContent = storeTranslations[currentLanguage].added;
+    }
     window.setTimeout(() => {
       button.classList.remove("added");
-      button.textContent = storeTranslations[currentLanguage].addToCart;
-    }, 900);
+      if (button.classList.contains("product-action")) {
+        button.setAttribute(
+          "aria-label",
+          `${storeTranslations[currentLanguage].addToCart}: ${product.title}`
+        );
+        button.replaceChildren(createIcon("cart"));
+      } else {
+        button.textContent = storeTranslations[currentLanguage].addToCart;
+      }
+    }, 1400);
   }
 
   cartCount.classList.remove("bump");
@@ -650,7 +672,7 @@ function animateProductToCart(product, button) {
       { transform: `translate(${deltaX * 0.55}px, ${deltaY * 0.25 - 70}px) scale(0.72)`, opacity: 0.95, offset: 0.55 },
       { transform: `translate(${deltaX}px, ${deltaY}px) scale(0.12)`, opacity: 0.2 }
     ], {
-      duration: 1100,
+      duration: 1500,
       easing: "cubic-bezier(.2,.75,.25,1)",
       fill: "forwards"
     });
