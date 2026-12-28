@@ -1,32 +1,60 @@
 # CoreMind
 
-CoreMind is a premium, responsive website for a software development company, built with semantic HTML, CSS, and vanilla JavaScript.
+**CoreMind** is a responsive, multi-page website for a software development company focused on web development, UI/UX design, and software solutions.
 
-The project includes a complete landing page, a live product store powered by the Fake Store API, and a bilingual legal information page.
+**Live Demo:** [Insert the actual live demo URL]
 
-## Features
+## About the Project
 
-- Responsive landing page with services, projects, and contact sections
-- Light and dark themes with system preference detection
-- Persistent theme and language preferences
-- English and Arabic landing and store language support
-- RTL layout support
-- Shared animated ambient background
-- Store search, category filtering, price sorting, and pagination
+CoreMind presents the company's services, selected projects, online store, and legal information in a consistent and modern interface. The landing page introduces the brand and its capabilities, the store demonstrates a complete client-side shopping experience, and the legal page provides accessible Privacy Policy and Terms and Conditions content.
+
+The project is designed for visitors who want to explore CoreMind's capabilities and for customers who want to browse products, manage a cart, and switch between themes and languages.
+
+### Key Features
+
+- Responsive landing page with a full-height hero section
+- Light and dark themes with local preference persistence
+- English and Arabic language support with RTL layouts
+- Animated ambient background with reduced-motion support
+- Product search, category filtering, price sorting, and pagination
 - Grid and list product views
 - Native product details, cart, and removal confirmation dialogs
 - Persistent client-side cart
 - Accessible legal tabs with URL hash navigation
 - Headroom-style header behavior and scroll reveal animations
-- Reduced-motion support
 
-## Technologies
+## Technologies and APIs
 
-- HTML5
-- CSS3
-- Vanilla JavaScript (ES6+)
+### Frontend Technologies
 
-No frontend framework or external JavaScript dependency is used.
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Semantic page structure and native dialog elements |
+| CSS3 | Responsive layout, design tokens, animations, themes, and ambient backgrounds |
+| Vanilla JavaScript ES6+ | DOM interactions, API integration, filtering, cart state, and dialogs |
+
+### JavaScript Libraries
+
+No JavaScript libraries or frontend frameworks are used. The project relies on native browser APIs, including `Fetch`, `IntersectionObserver`, `localStorage`, `<dialog>`, and `requestAnimationFrame`.
+
+### External API
+
+| API | Information Provided | Integration |
+| --- | --- | --- |
+| [Fake Store API](https://fakestoreapi.com/) | Products and product categories | `js/store.js` fetches products and categories once during initial store loading. Search, filtering, sorting, and pagination use the locally stored response data. |
+
+API endpoints used:
+
+- `https://fakestoreapi.com/products`
+- `https://fakestoreapi.com/products/categories`
+
+## Website Pages
+
+| Page | Description |
+| --- | --- |
+| Home (`index.html`) | Presents the CoreMind brand, hero section, Web Development, UI/UX Design, and Software Solutions services, project cards, and contact call-to-action. It also includes theme and language controls, an animated ambient background, and a live store preview. |
+| Store (`store.html`) | Displays API products with title search, category filtering, price sorting, pagination, grid/list views, product details, cart quantity controls, item removal confirmation, and persistent cart totals. |
+| Legal (`legal.html`) | Presents Privacy Policy and Terms and Conditions content in accessible tabs. The active tab is synchronized with `#privacy` or `#terms` in the URL and supports English and Arabic layouts. |
 
 ## Project Structure
 
@@ -48,112 +76,83 @@ coremind/
 └── README.md
 ```
 
-## Installation and Local Setup
+### Development Approach
 
-Clone or download this repository, then open the project folder.
+All pages share `css/styles.css` for design tokens, themes, navigation, ambient backgrounds, cards, dialogs, and responsive layouts. Each page loads a dedicated JavaScript file:
 
-```bash
-git clone <repository-url>
-cd coremind
-```
+- `js/landing.js` manages landing-page translation, theme controls, mobile navigation, header behavior, reveal animations, and cursor effects.
+- `js/store.js` manages API loading, local filtering, pagination, grid/list preferences, product dialogs, cart state, and cart confirmation dialogs.
+- `js/legal.js` manages legal translation, theme controls, mobile navigation, tabs, and URL hash synchronization.
 
-No package installation or build step is required.
+The store does not send search, filter, sort, or pagination requests back to the API. Those operations run locally against the product and category arrays loaded during the initial request.
 
-## Running the Project
+## What I Learned
 
-Open `index.html` directly in a browser, or run a local static server:
+Through this project, I gained practical experience in:
 
-```bash
-# Python 3
-python -m http.server 4173
-
-# Then visit
-http://localhost:4173/index.html
-```
-
-Alternative local server tools may also be used.
-
-## Fake Store API
-
-The store uses the Fake Store API:
-
-- Products: `https://fakestoreapi.com/products`
-- Categories: `https://fakestoreapi.com/products/categories`
-
-The product and category endpoints are requested once during the initial successful store load. Search, category filtering, sorting, and pagination are processed locally from the stored JavaScript arrays.
-
-## Theme System
-
-The active theme is detected from `prefers-color-scheme` when no manual preference exists.
-
-Manual theme choices are stored in `localStorage` under `coremind-theme` and restored across pages.
-
-## Language System
-
-Landing and Store content support English and Arabic.
-
-The selected language is stored in `localStorage` under `coremind-language`. The page updates `lang` and `dir` accordingly:
-
-- English: `lang="en"` and `dir="ltr"`
-- Arabic: `lang="ar"` and `dir="rtl"`
-
-## Store Functionality
-
-The store includes:
-
-- Debounced title search
-- Category filtering
-- Low-to-high and high-to-low price sorting
-- Eight products per page
-- Grid and list views
-- Product details dialog
-- Persistent cart
-- Quantity controls
-- Remove confirmation dialog
-- Live cart count and subtotal
-
-Cart and grid/list preferences are stored locally in the browser.
+- Building and maintaining a multi-page website with shared HTML and CSS patterns
+- Creating accessible native dialogs and keyboard-friendly tab components
+- Fetching and handling external API data asynchronously
+- Designing a local data processing pipeline for search, filtering, sorting, and pagination
+- Managing persistent state with `localStorage`
+- Implementing light, dark, English, and Arabic user experiences
+- Building responsive layouts and mobile navigation
+- Using CSS custom properties, `color-mix()`, keyframes, and GPU-friendly transforms
+- Respecting reduced-motion preferences
+- Debugging DOM interactions, browser behavior, and cross-page consistency
 
 ## Screenshots
 
-Screenshot placeholders for the final GitHub presentation:
+Screenshots are not included in the repository at this time. The following screenshot placeholders are intended for final GitHub presentation:
 
-### Landing Page - Light Mode
+### Homepage
 
-![Landing page light mode](screenshots/landing-light.png)
+`Add a screenshot at: screenshots/homepage.png`
 
-### Landing Page - Dark Mode
+### Store
 
-![Landing page dark mode](screenshots/landing-dark.png)
+`Add a screenshot at: screenshots/store.png`
 
-### Store Page
+### Legal
 
-![Store page](screenshots/store.png)
+`Add a screenshot at: screenshots/legal.png`
 
-### Cart Modal
+Optional presentation screenshots:
 
-![Cart modal](screenshots/cart-modal.png)
+- `screenshots/cart-modal.png`
+- `screenshots/network-api.png`
+- `screenshots/homepage-light.png`
+- `screenshots/homepage-dark.png`
 
-### Legal Page
+No screenshot files should be linked until they are added to the repository.
 
-![Legal page](screenshots/legal.png)
+## Installation and Local Development
 
-### Network API Requests
+No package installation or build process is required.
 
-![Fake Store API network requests](screenshots/network.png)
+### Option 1: Open Directly
 
-Screenshot files are placeholders and should be added to a `screenshots/` directory after capturing final browser views.
+Open `index.html` in a modern browser.
 
-## Future Improvements
+### Option 2: Use a Local Server
 
-- Add a full checkout experience
-- Add account authentication
-- Add a real backend and database
-- Add a CMS for projects and legal content
-- Expand the store catalog
-- Add automated end-to-end and accessibility tests
-- Optimize large image assets and introduce responsive image formats
+```bash
+cd coremind
+python -m http.server 4173
+```
 
-## Browser Support
+Then open:
 
-The project uses native HTML, CSS, and JavaScript features such as `<dialog>`, `IntersectionObserver`, `color-mix()`, and `localStorage`. Modern browsers are recommended.
+```text
+http://localhost:4173/index.html
+```
+
+## Environment Variables
+
+No environment variables or API keys are required.
+
+## Browser and Device Considerations
+
+Modern browsers are recommended because the project uses native features such as `<dialog>`, `IntersectionObserver`, `color-mix()`, `inert`, and `localStorage`.
+
+The layouts should be checked at desktop, tablet, and mobile widths. The Fake Store API availability may depend on network access and external service status.
