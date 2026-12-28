@@ -170,48 +170,24 @@ Here are some previews of the CoreMind website.
 ### 1. Landing Page
 
 ![CoreMind Landing Page](./images/screenshots/landingAr.png)
+![CoreMind Landing Page](./images/screenshots/landingEn.png)
 
 ### 2. E-Store
 
-![CoreMind E-Store](./images/screenshots/store-page.png)
+![CoreMind E-Store](./images/screenshots/store1Ar.png)
+![CoreMind E-Store](./images/screenshots/store2Ar.png)
+![CoreMind E-Store](./images/screenshots/store1En.png)
+![CoreMind E-Store](./images/screenshots/store2En.png)
 
 ### 3. Legal Page
 
-![CoreMind Legal Page](./images/screenshots/legal-page.png)
+![CoreMind Legal Page](./images/screenshots/legal1Ar.png)
+![CoreMind Legal Page](./images/screenshots/legal2Ar.png)
 
-### 4. API Network Requests
 
-![Fake Store API Network Requests](./images/screenshots/network-requests.png)
 
----
+##Ahmad Ayman**
 
-## Getting Started
-
-To run the project locally:
-
-1. Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd CoreMind
-```
-
-3. Open `index.html` in your browser or use a local development server such as VS Code Live Server.
-
-No additional dependencies or build tools are required.
-
----
-
-## Author
-
-**Ahmad Ayman**
-
-Frontend Developer | Software Engineering Graduate
 
 - GitHub: [Your GitHub Profile](YOUR_GITHUB_PROFILE_URL)
 - LinkedIn: [Your LinkedIn Profile](YOUR_LINKEDIN_URL)
