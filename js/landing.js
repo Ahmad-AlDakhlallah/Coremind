@@ -168,6 +168,37 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cursorEffect = document.querySelector(".brand-cursor-effect");
+if (cursorEffect && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+  let cursorFrame = null;
+
+  function animateCursorEffect() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    cursorEffect.style.left = `${currentX}px`;
+    cursorEffect.style.top = `${currentY}px`;
+    cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    cursorEffect.classList.add("is-visible");
+  }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", () => {
+    cursorEffect.classList.remove("is-visible");
+  });
+  document.documentElement.addEventListener("pointerenter", () => {
+    cursorEffect.classList.add("is-visible");
+  });
+
+  cursorFrame = window.requestAnimationFrame(animateCursorEffect);
+}
 const revealElements = document.querySelectorAll(".reveal");
 if (!reducedMotion && "IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {

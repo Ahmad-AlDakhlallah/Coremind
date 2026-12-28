@@ -89,6 +89,62 @@ main,
   position: relative;
   z-index: 1;
 }
+.brand-cursor-effect {
+  position: fixed;
+  z-index: 2;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0, color-mix(in srgb, var(--blue) 8%, transparent) 38%, transparent 70%);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  transition: opacity 0.35s ease;
+  will-change: left, top, transform;
+}
+.brand-cursor-effect.is-visible {
+  opacity: 0.72;
+}
+.brand-stars {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.brand-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--accent) 32%, transparent);
+  opacity: 0.48;
+  animation: brand-star-pulse 4.8s ease-in-out infinite;
+}
+.brand-star::before,
+.brand-star::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  opacity: 0.42;
+}
+.brand-star::before { width: 14px; height: 1px; }
+.brand-star::after { width: 1px; height: 14px; }
+.brand-star-one { inset-inline-start: 18%; inset-block-start: 24%; }
+.brand-star-two { inset-inline-start: 72%; inset-block-start: 18%; animation-delay: -1.2s; }
+.brand-star-three { inset-inline-start: 84%; inset-block-start: 64%; animation-delay: -2.4s; }
+.brand-star-four { inset-inline-start: 34%; inset-block-start: 78%; animation-delay: -3.6s; }
+.brand-star-five { inset-inline-start: 58%; inset-block-start: 38%; animation-delay: -4.2s; }
+@keyframes brand-star-pulse {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.22; }
+  50% { transform: scale(1.15) rotate(45deg); opacity: 0.72; }
+}
 .ambient-orb {
   display: none;
 }
@@ -471,6 +527,10 @@ button { font: inherit; }
   .ambient-background::before,
   .ambient-background::after {
     animation: none !important;
+  }
+  .brand-cursor-effect,
+  .brand-stars {
+    display: none;
   }
 }
 
