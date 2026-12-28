@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoreMind Store</title>
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      var saved = localStorage.getItem("coremind-theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      var lang = localStorage.getItem("coremind-language") || "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="40" height="40"><span>CoreMind</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html" data-i18n="navHome">Home</a><a class="nav-link active" href="store.html" data-i18n="navStore">Store</a><a class="nav-link" href="legal.html" data-i18n="navLegal">Legal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch theme"><svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg><svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="language-toggle" type="button" aria-label="Switch language"><span class="language-code">EN</span></button>
+      </div>
+    </div>
+  </header>
+  <main><section class="section placeholder-page"><div class="container"><p class="eyebrow" data-i18n="navStore">Store</p><h1>Coming Soon</h1></div></section></main>
+  <footer class="site-footer">
+    <div class="container footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="40" height="40"><span>CoreMind</span></a><p data-i18n="footerDescription">Thoughtful design and modern engineering for ambitious digital products.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="store.html" data-i18n="navStore">Store</a><a href="legal.html#privacy" data-i18n="privacyPolicy">Privacy Policy</a><a href="legal.html#terms" data-i18n="terms">Terms and Conditions</a></nav></div>
+    <div class="container footer-bottom"><p>&copy; <span id="current-year"></span> CoreMind. <span data-i18n="rights">All rights reserved.</span></p></div>
+  </footer>
+  <script src="js/landing.js" defer></script>
+</body>
+</html>
